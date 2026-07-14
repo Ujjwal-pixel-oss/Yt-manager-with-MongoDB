@@ -1,7 +1,12 @@
+from dotenv import load_dotenv
+import os
 from pymongo import MongoClient
 from bson import ObjectId
 
-client = MongoClient("mongodb+srv://Ujjwal:#Ujjusingh01@cluster0.cdurwqg.mongodb.net/ytmanager?retryWrites=true&w=majority&appName=Cluster0")
+load_dotenv()
+
+
+client = MongoClient(os.getenv("MONGO_URI"))
 
 print(client)
 db = client["ytmanager"]
@@ -20,8 +25,8 @@ def update_video(video_id, new_name, new_time):
         {"$set": {"name": new_name, "time": new_time}}
     )
 
-def  delete_videos(video_id):
-     video_collection.delete_one({"_id": video_id})    
+def delete_videos(video_id):
+    video_collection.delete_one({"_id": ObjectId(video_id)})  
 
 
 def main():
